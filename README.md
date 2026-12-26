@@ -59,7 +59,7 @@ flowchart TB
 
   `Spring Boot` Web Java application that has endpoints to manage restaurants, cities (where the restaurants are located in) and dishes that restaurants have. Data is stored in `Neo4j` and caching handled by `Caffeine` or `Redis`.
 
-  ![restaurant-api-swagger](documentation/restaurant-api-swagger.jpeg)
+  ![restaurant-api-swagger](documentation/restaurant-api-swagger.png)
 
 ## Caching
 
@@ -200,13 +200,9 @@ curl -s http://localhost:8080/actuator/prometheus | grep cacheManager
 
   No authentication is needed, just click `Connect` button
 
-  ![neo4j-ui](documentation/neo4j-ui.jpeg)
-
 - **redis-commander**
 
   `redis-commander` UI can be accessed at http://localhost:8081
-
-  ![redis-commander-ui](documentation/redis-commander-ui.jpeg)
 
 ## Shutdown
 
