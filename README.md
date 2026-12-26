@@ -14,9 +14,44 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 - [**Medium**] [**Implementing Cache using Caffeine in a Spring Boot API that uses Spring Data JPA and PostgreSQL**](https://medium.com/@ivangfr/implementing-cache-using-caffeine-in-a-spring-boot-api-that-uses-spring-data-jpa-and-postgresql-3220cabacdc7)
 - [**Medium**] [**Implementing Cache using Redis in a Spring Boot API that uses Spring Data JPA and PostgreSQL**](https://medium.com/@ivangfr/implementing-cache-using-redis-in-a-spring-boot-api-that-uses-spring-data-jpa-and-postgresql-1abc4493bfa2)
 
-## Project Diagram
+## Project Overview
 
-![project-diagram](documentation/project-diagram.jpeg)
+```mermaid
+flowchart TB
+    subgraph users ["Users"]
+        HTTP["REST Clients"]
+        Browser["Browser"]
+    end
+
+    subgraph restaurant-api ["restaurant-api:8080\n(Spring Boot)"]
+        RestCtrl["CityController\nRestaurantController\nRestaurantDishController\n/api"]
+        SwaggerUI["Swagger UI"]
+        Cache["Cache Manager\n(spring.profiles.active)"]
+        InMemCache[("In-Memory Cache\nCITIES, RESTAURANTS, DISHES")]
+    end
+
+    subgraph redis ["Redis"]
+        RedisCache[("redis:6379\nCITIES, RESTAURANTS, DISHES")]
+        RedisUI["redis-commander:8081"]
+    end
+
+    subgraph neo4j ["Neo4j"]
+        db[("neo4j:7687\ncities, restaurants, dishes")]
+        Neo4jUI["Neo4j Browser:7474"]
+    end
+
+    HTTP -->|"calls"| RestCtrl
+    Browser -->|"accesses"| SwaggerUI
+    SwaggerUI -->|"uses"| RestCtrl
+    RestCtrl -->|"reads/writes\n(cache-aside)"| Cache
+    Cache -.->|"default | caffeine profile\n(in-process)"| InMemCache
+    Cache -.->|"redis profile\n(distributed)"| RedisCache
+    RestCtrl -->|"queries on cache miss"| db
+    Browser -->|"manages"| RedisUI
+    RedisUI -->|"monitors"| RedisCache
+    Browser -->|"manages"| Neo4jUI
+    Neo4jUI -->|"queries"| db
+```
 
 ## Applications
 
@@ -176,7 +211,7 @@ curl -s http://localhost:8080/actuator/prometheus | grep cacheManager
 ## Shutdown
 
 - To stop `restaurant-api` application, go to the terminal where it is running and press `Ctrl+C`;
-- To stop and remove Docker Compose containers, network, and volumes, go to a terminal and inside the `springboot-caching-neo4j` root folder, run the following command:
+- To stop and remove Compose containers, network, and volumes, go to a terminal and inside the `springboot-caching-neo4j` root folder, run the following command:
   ```bash
   docker compose down -v
   ```
