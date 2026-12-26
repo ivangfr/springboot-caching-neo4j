@@ -17,7 +17,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 ## Project Overview
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph users ["Users"]
         HTTP["REST Clients"]
         Browser["Browser"]
@@ -251,6 +251,10 @@ To remove the Docker image created by this project, go to a terminal and, inside
 ```bash
 ./remove-docker-images.sh
 ```
+
+## How to optimize PNG screenshots in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
 
 ## Support
 
