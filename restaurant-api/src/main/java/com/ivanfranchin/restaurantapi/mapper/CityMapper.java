@@ -9,9 +9,9 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface CityMapper {
 
-    CityResponse toCityResponse(City city);
+  CityResponse toCityResponse(City city);
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "restaurants", ignore = true)
-    City toCity(CreateCityRequest createCityRequest);
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "restaurants", ignore = true)
+  City toCity(CreateCityRequest createCityRequest);
 }

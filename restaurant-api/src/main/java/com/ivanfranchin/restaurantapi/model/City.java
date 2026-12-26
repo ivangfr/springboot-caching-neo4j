@@ -1,5 +1,8 @@
 package com.ivanfranchin.restaurantapi.model;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.UUID;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -10,10 +13,6 @@ import org.springframework.data.neo4j.core.schema.Node;
 import org.springframework.data.neo4j.core.schema.Relationship;
 import org.springframework.data.neo4j.core.schema.Relationship.Direction;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
-import java.util.UUID;
-
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(exclude = "restaurants")
@@ -21,16 +20,14 @@ import java.util.UUID;
 @Node
 public class City {
 
-    @Id
-    @GeneratedValue
-    private UUID id;
+  @Id @GeneratedValue private UUID id;
 
-    private String name;
+  private String name;
 
-    @Relationship(type = "LOCATED_IN", direction = Direction.INCOMING)
-    private Set<Restaurant> restaurants = new LinkedHashSet<>();
+  @Relationship(type = "LOCATED_IN", direction = Direction.INCOMING)
+  private Set<Restaurant> restaurants = new LinkedHashSet<>();
 
-    public City(String name) {
-        this.name = name;
-    }
+  public City(String name) {
+    this.name = name;
+  }
 }

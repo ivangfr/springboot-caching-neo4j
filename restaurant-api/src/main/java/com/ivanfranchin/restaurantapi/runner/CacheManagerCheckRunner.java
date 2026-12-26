@@ -13,10 +13,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class CacheManagerCheckRunner implements CommandLineRunner {
 
-    private final CacheManager cacheManager;
+  private final CacheManager cacheManager;
 
-    @Override
-    public void run(String... strings) {
-        log.info("=> Using cache manager: {}", cacheManager.getClass().getName());
-    }
+  @Override
+  public void run(String... strings) {
+    log.info("=> Using cache manager: {}", cacheManager.getClass().getName());
+  }
 }
