@@ -1,18 +1,33 @@
 package com.ivanfranchin.restaurantapi.service;
 
+import com.ivanfranchin.restaurantapi.exception.CityNotFoundException;
 import com.ivanfranchin.restaurantapi.model.City;
+import com.ivanfranchin.restaurantapi.repository.CityRepository;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
-import java.util.UUID;
+@RequiredArgsConstructor
+@Service
+public class CityService {
 
-public interface CityService {
+  private final CityRepository cityRepository;
 
-    City saveCity(City city);
+  public City saveCity(City city) {
+    return cityRepository.save(city);
+  }
 
-    Page<City> getCities(Pageable pageable);
+  public Page<City> getCities(Pageable pageable) {
+    return cityRepository.findAll(pageable);
+  }
 
-    void deleteCity(City city);
+  public void deleteCity(City city) {
+    cityRepository.delete(city);
+  }
 
-    City validateAndGetCity(UUID cityId);
+  public City validateAndGetCity(UUID cityId) {
+    return cityRepository.findById(cityId).orElseThrow(() -> new CityNotFoundException(cityId));
+  }
 }

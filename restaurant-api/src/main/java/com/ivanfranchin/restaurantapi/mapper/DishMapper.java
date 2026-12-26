@@ -10,16 +10,15 @@ import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(
-        componentModel = "spring",
-        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
-)
+    componentModel = "spring",
+    nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface DishMapper {
 
-    DishResponse toDishResponse(Dish dish);
+  DishResponse toDishResponse(Dish dish);
 
-    @Mapping(target = "id", ignore = true)
-    Dish toDish(CreateDishRequest createDishRequest);
+  @Mapping(target = "id", ignore = true)
+  Dish toDish(CreateDishRequest createDishRequest);
 
-    @Mapping(target = "id", ignore = true)
-    void updateDishFromRequest(UpdateDishRequest updateDishRequest, @MappingTarget Dish dish);
+  @Mapping(target = "id", ignore = true)
+  void updateDishFromRequest(UpdateDishRequest updateDishRequest, @MappingTarget Dish dish);
 }

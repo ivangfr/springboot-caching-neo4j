@@ -8,13 +8,10 @@ import org.testcontainers.utility.DockerImageName;
 
 public interface MyContainers {
 
-    @Container
-    @ServiceConnection
-    Neo4jContainer neo4jContainer = new Neo4jContainer("neo4j:2025.10.1")
-            .withoutAuthentication();
+  @Container @ServiceConnection
+  Neo4jContainer neo4jContainer = new Neo4jContainer("neo4j:2026.11.0").withoutAuthentication();
 
-    @Container
-    @ServiceConnection
-    GenericContainer<?> redisContainer = new GenericContainer<>(DockerImageName.parse("redis:8.4.0"))
-            .withExposedPorts(6379);
+  @Container @ServiceConnection
+  GenericContainer<?> redisContainer =
+      new GenericContainer<>(DockerImageName.parse("redis:8.12.2")).withExposedPorts(6379);
 }

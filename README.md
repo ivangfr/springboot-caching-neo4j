@@ -95,7 +95,7 @@ Open a terminal and, inside the `springboot-caching-neo4j` root folder, run:
 docker compose up -d
 ```
 
-## Running the application using Maven
+## Running restaurant-api using Maven
 
 - In a terminal, make sure you are inside the `springboot-caching-neo4j` root folder;
 
@@ -150,7 +150,7 @@ docker compose up -d
     ivanfranchin/restaurant-api:1.0.0
   ```
 
-## Application URL
+## Application URLs
 
 | Application | URL |
 |---|---|
@@ -216,7 +216,7 @@ curl -s http://localhost:8080/actuator/prometheus | grep cacheManager
   docker compose down -v
   ```
 
-## Running Unit And Integration Test Cases
+## Running Tests
 
 - In a terminal, make sure you are inside the `springboot-caching-neo4j` root folder;
 
@@ -233,6 +233,20 @@ curl -s http://localhost:8080/actuator/prometheus | grep cacheManager
     ```bash
     ./mvnw clean verify --projects restaurant-api -DargLine="-Dspring.profiles.active=redis"
     ```
+
+## Code Formatting
+
+- To check that the source code follows the formatting rules, run:
+
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- To fix formatting violations, run:
+
+  ```bash
+  ./mvnw spotless:apply
+  ```
 
 ## Cleanup
 
